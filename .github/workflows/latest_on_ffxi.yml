@@ -1,20 +1,26 @@
 name: FFXI News Bot
+
 on:
   schedule:
     - cron: '0 16 * * *' # 16:00 UTC is 8:00 AM PST
   workflow_dispatch:
+
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
+
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
-          python-version: '3.9'
+          python-version: '3.15'
 
       - name: Install dependencies
-        run: pip install requests bs4
+        run: pip install requests beautifulsoup4
 
       - name: Run latest news script
         env:
@@ -30,7 +36,6 @@ jobs:
         run: |
           git config --global user.name 'GitHub Action'
           git config --global user.email 'action@github.com'
-          git add last_news_link.txt
-          git add last_topics_link.txt
+          git add last_news_link.txt last_topics_link.txt
           git commit -m "Update last posted link" || echo "No changes to commit"
           git push
